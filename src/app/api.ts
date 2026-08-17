@@ -29,6 +29,7 @@ export async function submitToSheet(formData: FormData) {
     });
 
     if (!response.ok) throw new Error('Failed to save to SheetDB');
+    console.log("Submited successfuly.")
     return { success: true };
     
   } catch (error) {
