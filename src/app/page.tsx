@@ -1,69 +1,77 @@
+"use client"
+
 import Image from "next/image";
+import { useState } from "react";
 
 export default function Home() {
+  const [ name, setName ] = useState<string>("")
+  const [ number, setNumber ] = useState<string>("")
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="flex min-h-screen flex-col items-center justify-center px-6 py-8 bg-[#f4f4f4] gap-8 font-sans text-black text-xl">
+      <h1 className="font-black text-3xl max-w-md text-center hidden">Stop asking <br/> “Which area? <br/> Got photo? <br/> When free?” <br/> 10 times a day.</h1>
+      <h1 className="font-black text-3xl max-w-md text-center">Stop asking “Which area? Got photo? When free?” 10 times a day.</h1>
+
+      <Image
+        src={"/images/messages.webp"}
+        alt="Chat Example"
+        width={296}
+        height={501}
+        className="max-w-sm w-full"
+      />
+
+      <p className="w-full max-w-md">I’m Jayden, a local CS Student here in Penang. And, I noticed local contractors <span className="font-bold">spending hours every week on WhatsApp</span> asking customers the same questions.</p>
+
+      <Image
+        src={"/images/new-job.webp"}
+        alt="Chat Example"
+        width={370}
+        height={187}
+        className="max-w-sm w-full"
+      />
+
+      <p className="w-full max-w-md">I want to fix this. And, the idea is to create a link to a simple form that you can send to customers to <span className="font-bold">get all job details in one go.</span></p>
+
+      <Image
+        src={"/images/form.webp"}
+        alt="Chat Example"
+        width={411}
+        height={848}
+        className="max-w-sm w-full"
+      />
+
+      <p className="w-full max-w-md">But, instead of guessing what features you need, I want to <span className="font-bold">build this tool together with you.</span></p>
+      <p className="w-full max-w-md">Drop your number below and I will reach out to ask about your daily headaches so I can code the exact solution that actually saves you time.</p>
+
+      <div className="flex w-full flex-col max-w-md">
+        <label className="mb-2 block font-medium">
+          Name <span className="text-[#C00206]">*</span>
+        </label>
+        <input
+          required
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          placeholder="Tan"
+          className="py-2 w-full rounded-xl border border-brand-light-gray px-4 outline-none transition placeholder:text-brand-light-gray focus:border-brand-blue focus:ring-2"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        <label className="mt-4 mb-2 block font-medium">
+          WhatsApp Contact Number <span className="text-[#C00206]">*</span>
+        </label>
+        <input
+          required
+          value={number}
+          onChange={(event) => setNumber(event.target.value)}
+          placeholder="012-345 6789"
+          className="py-2 w-full rounded-xl border border-brand-light-gray px-4 outline-none transition placeholder:text-brand-light-gray focus:border-brand-blue focus:ring-2"
+        />
+      </div>
+
+      <button
+        className="font-bold text-xl bg-black text-white rounded-lg px-4 py-2 shadow-sm active:scale-98 transition-transform"
+      >
+        {"Let's Build Together! 🛠️"}
+      </button>
+    </main>
   );
 }
