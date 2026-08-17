@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { submitToSheet } from "./api";
 
 export default function Home() {
   const [ name, setName ] = useState<string>("")
@@ -68,6 +69,7 @@ export default function Home() {
       </div>
 
       <button
+        onClick={() => {submitToSheet({ name, whatsapp: number})}}
         className="font-bold text-xl bg-black text-white rounded-lg px-4 py-2 shadow-sm active:scale-98 transition-transform"
       >
         {"Let's Build Together! 🛠️"}
