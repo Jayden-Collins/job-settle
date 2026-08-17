@@ -113,7 +113,7 @@ export default function Home() {
             disabled={isSubmitting}
             className="font-bold text-2xl bg-black text-white rounded-lg px-4 py-2 shadow-sm active:scale-98 transition-transform"
           >
-            {"Let's Build Together! 🛠️"}
+            {isSubmitting ? "Submitting..." : "Let's Build Together! 🛠️"}
           </button>
         </div>
       </form>
